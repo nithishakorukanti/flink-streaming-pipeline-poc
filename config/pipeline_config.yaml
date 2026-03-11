@@ -1,0 +1,26 @@
+pipeline:
+  name: user-interaction-processor
+  parallelism: 4
+  checkpoint_interval_ms: 60000
+  watermark_max_out_of_orderness_ms: 5000
+
+kafka:
+  bootstrap_servers: "b-1.msk-cluster.amazonaws.com:9096"
+  source_topic: "user-interactions"
+  sink_topic: "processed-aggregations"
+  group_id: "flink-processor-group"
+  security_protocol: "SASL_SSL"
+
+mongodb:
+  connection_string: "mongodb+srv://cluster0.example.mongodb.net"
+  database: "user_analytics"
+  collection: "activity_summaries"
+  batch_size: 100
+
+observability:
+  metrics_port: 9090
+  log_level: "INFO"
+  alert_thresholds:
+    late_event_ratio: 0.05
+    processing_latency_p99_ms: 500
+    backpressure_ratio: 0.3
